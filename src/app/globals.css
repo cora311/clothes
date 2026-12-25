@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bone: #ece7dc;
+  --color-bone-2: #e1dbcd;
+  --color-bone-3: #d4cdbd;
+  --color-ink: #171310;
+  --color-ink-2: #221d18;
+  --color-ink-3: #2e2822;
+  --color-smoke: #6f665a;
+  --color-ember: #e4572e;
+  --color-ember-deep: #c7431f;
+  --color-moss: #4a5d3a;
+
+  --font-display: var(--font-anton), "Anton", sans-serif;
+  --font-sans: var(--font-grotesk), "Space Grotesk", sans-serif;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-bone);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bone);
+}
+
+/* film grain over everything, pointer-events none */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in {
+  animation: pop-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* outlined display type */
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--color-bone);
+  color: transparent;
+}
+.text-outline-ink {
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  color: transparent;
+}
+
+/* focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* thin custom scrollbar for drawers */
+.slim-scroll::-webkit-scrollbar { width: 5px; }
+.slim-scroll::-webkit-scrollbar-thumb { background: var(--color-ink-3); border-radius: 99px; }
+.slim-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* dashed stitch divider — workwear nod */
+.stitch {
+  background-image: linear-gradient(to right, var(--color-smoke) 55%, transparent 45%);
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  height: 2px;
+}
+
+input, select, textarea {
+  font: inherit;
+}
